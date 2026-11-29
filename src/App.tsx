@@ -14,6 +14,9 @@ import GuiaLocal from "./pages/GuiaLocal.tsx";
 import Contato from "./pages/Contato.tsx";
 import Concierge from "./pages/Concierge.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import Avaliacao from "./pages/Avaliacao.tsx";
+import QrCard from "./pages/QrCard.tsx";
+import { LanguageSync } from "@/components/LanguageSync";
 
 const queryClient = new QueryClient();
 
@@ -23,6 +26,7 @@ const App = () => (
       <Toaster />
       <BrowserRouter>
         <ScrollToTop />
+        <LanguageSync />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/bemvindo" element={<BemVindo />} />
@@ -34,6 +38,8 @@ const App = () => (
           <Route path="/guia-local" element={<GuiaLocal />} />
           <Route path="/contato" element={<Contato />} />
           <Route path="/concierge" element={<Concierge />} />
+          <Route path="/avaliacao" element={<Avaliacao />} />
+          <Route path="/qr" element={<QrCard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

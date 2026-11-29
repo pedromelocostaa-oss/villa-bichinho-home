@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { IconArrowLeft, IconWhatsApp } from "./Icons";
-
-const WHATSAPP_FAB_URL = `https://wa.me/5532999364977?text=${encodeURIComponent("Olá, equipe da Vila Bichinho! Gostaria de uma orientação durante a minha estadia.")}`;
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useGuide } from "@/hooks/use-guide";
+import { whatsappUrl } from "@/config/guia";
 
 interface PageLayoutProps {
   children: React.ReactNode;
@@ -13,6 +14,7 @@ interface PageLayoutProps {
 
 export const PageLayout = ({ children, title, subtitle, icon }: PageLayoutProps) => {
   const navigate = useNavigate();
+  const { t, to } = useGuide();
   const [showTopBtn, setShowTopBtn] = useState(false);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export const PageLayout = ({ children, title, subtitle, icon }: PageLayoutProps)
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-primary-foreground"
       >
-        Ir para o conteúdo
+        {t("common.skip")}
       </a>
 
       <header
@@ -39,8 +41,8 @@ export const PageLayout = ({ children, title, subtitle, icon }: PageLayoutProps)
       >
         <div className="mx-auto flex max-w-lg items-center gap-4 px-5 py-4">
           <button
-            onClick={() => navigate("/")}
-            aria-label="Voltar para o início"
+            onClick={() => navigate(to("/"))}
+            aria-label={t("common.backHome")}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border text-primary/70 transition-all duration-200 hover:border-primary/40 hover:bg-sand hover:text-primary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <IconArrowLeft className="h-4 w-4" />
@@ -50,7 +52,7 @@ export const PageLayout = ({ children, title, subtitle, icon }: PageLayoutProps)
             type="button"
             onClick={scrollToTop}
             className="flex flex-1 items-center gap-3 overflow-hidden text-left active:opacity-70"
-            aria-label="Rolar para o topo"
+            aria-label={t("common.scrollTop")}
           >
             {icon && (
               <div className="h-8 w-8 shrink-0 text-primary/60" aria-hidden="true">
@@ -67,6 +69,9 @@ export const PageLayout = ({ children, title, subtitle, icon }: PageLayoutProps)
             </div>
           </button>
         </div>
+        <div className="mx-auto flex max-w-lg justify-end px-4 pb-1.5 -mt-2">
+          <LanguageSwitcher />
+        </div>
       </header>
 
       <main id="main-content" className="mx-auto max-w-lg pb-24">
@@ -78,7 +83,7 @@ export const PageLayout = ({ children, title, subtitle, icon }: PageLayoutProps)
         style={{ paddingBottom: "calc(2rem + env(safe-area-inset-bottom))" }}
       >
         <p className="font-body text-xs font-medium uppercase tracking-[0.2em] text-primary/40">
-          Villa Bichinho · Bichinho, MG
+          {t("common.footer")}
         </p>
       </footer>
 
@@ -86,7 +91,7 @@ export const PageLayout = ({ children, title, subtitle, icon }: PageLayoutProps)
       <button
         type="button"
         onClick={scrollToTop}
-        aria-label="Voltar ao topo da página"
+        aria-label={t("common.backToTop")}
         className={`fixed right-5 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/90 text-primary/70 shadow-card backdrop-blur transition-all duration-300 hover:bg-sand hover:text-primary active:scale-95 ${
           showTopBtn ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-2"
         }`}
@@ -99,10 +104,10 @@ export const PageLayout = ({ children, title, subtitle, icon }: PageLayoutProps)
       </button>
 
       <a
-        href={WHATSAPP_FAB_URL}
+        href={whatsappUrl(t("common.whatsappMsg"))}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Falar com o concierge da Villa pelo WhatsApp"
+        aria-label={t("common.fabAria")}
         className="fixed right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full border border-primary/20 bg-primary text-primary-foreground shadow-botanical transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         style={{ bottom: "calc(1.5rem + env(safe-area-inset-bottom))" }}
       >

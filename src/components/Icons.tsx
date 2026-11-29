@@ -117,3 +117,9 @@ export const IconWhatsApp = ({ className = "" }: { className?: string }) => (
     <path d="M19 20.5c0-.7.4-1.1.9-1.1h1.5l1 2.5-1.2 1.2c.6 1.2 1.8 2.4 3 3l1.2-1.2 2.5 1v1.5c0 .5-.4.9-1.1.9C23 28.3 19 24.3 19 20.5z" />
   </svg>
 );
+
+export const IconStar = ({ className = "" }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M24 7l5.2 10.6 11.7 1.7-8.5 8.2 2 11.6L24 33.6l-10.4 5.5 2-11.6-8.5-8.2 11.7-1.7z" />
+  </svg>
+);
