@@ -16,7 +16,7 @@ const places: PlaceEntry[] = [
   { key: "restaurante", defaultName: "Restaurante da Villa Bichinho", moment: "jantar" },
   { key: "tragaluz", defaultName: "Tragaluz", moment: "jantar" },
   { key: "pacco", defaultName: "Pacco & Bacco", moment: "jantar" },
-  { key: "destra", defaultName: "Via Destra", moment: "jantar" },
+  { key: "destra", defaultName: "La Villa Trattoria", moment: "jantar" },
   { key: "viradas", defaultName: "Viradas do Largo", moment: "jantar" },
   { key: "trindade", defaultName: "Vinícola Trindade", moment: "vinho" },
 ];
